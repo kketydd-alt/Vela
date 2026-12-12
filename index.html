@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf6ef">
+<title>vela — in your terms</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap');
+:root{
+  --u:min(100vw / 1440, 100vh / 960);
+  --ink:#0d0d0c;--cream:#fbf6ef;
+  --lemon-a:#f2ecdf;--lemon-b:#f4ebc6;--lemon-glow:246,222,104;--lemon-tint:#e9c22e;
+  --peach-a:#f8dcc7;--peach-b:#f9cba9;--peach-glow:249,150,84;--peach-tint:#f2772f;
+  --sage-a:#e9ebe0;--sage-b:#dfe9d4;--sage-glow:150,206,150;--sage-tint:#3fb874;
+  --rose-a:#f0e4e6;--rose-b:#ecd6e2;--rose-glow:222,150,200;--rose-tint:#c564c4;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--cream);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Inter Tight",Inter,Arial,sans-serif;overflow-x:hidden;background:var(--cream)}
+button,a{font:inherit;color:inherit}
+.hero{height:75vh;min-height:690px;max-height:760px;position:relative;overflow:hidden;isolation:isolate}
+.panels,.grain{position:absolute;inset:0;pointer-events:none}
+.panel{position:absolute;inset:0;opacity:0;transition:opacity .77s ease;background:linear-gradient(180deg,var(--a),var(--b));}
+.panel:before{content:"";position:absolute;inset:-4%;background:radial-gradient(ellipse at 86% 76%,rgba(var(--glow),.8),transparent 38%),radial-gradient(ellipse at 32% 105%,rgba(var(--glow),.34),transparent 43%);transform:scale(1.08);animation:drift 15s ease-in-out infinite alternate}
+.panel.active{opacity:1}
+@keyframes drift{from{transform:translate(-1.1%,1%) scale(1.08)}to{transform:translate(1.1%,-.6%) scale(1.08)}}
+.grain{z-index:2;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+.nav{height:80px;margin:0 7.78%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(13,13,12,.17);position:relative;z-index:4}
+.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:600;letter-spacing:-.055em;text-decoration:none}
+.brand-dot{width:13px;height:13px;border-radius:50%;background:var(--ink);display:inline-block}
+.nav-right{display:flex;align-items:center;gap:42px}
+.nav-link{font-size:17px;text-decoration:none;display:flex;gap:8px;align-items:center;opacity:.86}
+.chev{font-size:12px;transform:translateY(-2px)}
+.join{height:48px;padding:0 23px;border:1.4px solid var(--ink);border-radius:7px;background:transparent;font-size:16px;cursor:pointer;transition:.22s}
+.join:hover{background:var(--ink);color:white}
+.hero-content{position:relative;z-index:3;margin-left:7.78%;padding-top:106px}
+.headline{font-size:clamp(82px,11.95vw,172px);font-weight:500;line-height:.86;letter-spacing:-.075em;margin:0;white-space:nowrap}
+.word-line{display:flex;align-items:center;min-height:1em;gap:.055em}
+.word-slot{display:inline-block;position:relative;min-width:0}
+.word{display:inline-block;transform-origin:left center}
+.word.enter{animation:wordIn .5s cubic-bezier(.16,1,.3,1) both}
+.word.leave{animation:wordOut .42s cubic-bezier(.7,0,.84,0) both}
+@keyframes wordIn{from{opacity:0;transform:translateY(.32em);filter:blur(10px);scale:.96}to{opacity:1;transform:translateY(0);filter:blur(0);scale:1}}
+@keyframes wordOut{to{opacity:0;transform:translateY(-.16em);filter:blur(8px)}}
+.icon-wrap{width:1.02em;height:1.02em;display:inline-grid;place-items:center;position:relative;isolation:isolate;flex:0 0 auto;animation:float 3.8s ease-in-out infinite}
+.icon-wrap img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(1.1) contrast(1.08);display:block}
+.icon-wrap:after{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:color;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat;pointer-events:none}
+.icon-wrap.pop{animation:iconPop .56s cubic-bezier(.16,1,.3,1) both,float 3.8s ease-in-out .56s infinite}
+@keyframes iconPop{from{opacity:0;transform:scale(.7) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -.028em;rotate:3deg}}
+.headline .static-line{display:block}
+.hero-row{display:flex;align-items:center;gap:31px;margin-top:74px;flex-wrap:wrap}
+.stores{display:flex;gap:12px}
+.store{height:58px;min-width:174px;padding:0 19px;border:1.3px solid rgba(13,13,12,.75);border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center;gap:11px;font-size:16px;transition:background .28s,color .28s,border-color .28s;cursor:pointer}
+.store svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.store.flash{background:#0d0d0c;color:#fff;border-color:#0d0d0c}
+.caption{font-size:18.5px;line-height:1.32;letter-spacing:-.025em;color:rgba(13,13,12,.68);margin:0}
+.stats{height:25vh;min-height:220px;background:var(--cream);position:relative;padding:62px 7.78% 28px;display:grid;grid-template-columns:1.15fr 1fr 1.28fr 1fr 100px;align-items:center;gap:28px}
+.notch{position:absolute;left:0;right:0;top:-1px;width:100%;height:63px;transform:translateY(-99%);z-index:5;overflow:visible}
+.scroll-hint{position:absolute;right:15.8%;top:-47px;font-size:15px;color:rgba(13,13,12,.42);text-decoration:none;z-index:6}
+.stats-title{font-size:29px;font-weight:500;line-height:1.05;letter-spacing:-.05em}
+.stat strong{display:block;font-size:clamp(34px,3.75vw,54px);font-weight:500;letter-spacing:-.065em;line-height:1}
+.stat span{display:block;font-size:16.5px;color:rgba(13,13,12,.56);margin-top:10px;line-height:1.25}
+.sprout{width:84px;height:91px;justify-self:end;opacity:.78}
+.sprout path{fill:none;stroke:#0d0d0c;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){
+ .hero{height:auto;min-height:0;max-height:none;padding-bottom:64px}
+ .nav{height:68px;margin:0 6%}.nav-right{gap:14px}.nav-link{display:none}.join{height:42px;padding:0 15px;font-size:14px}
+ .hero-content{margin:0 6%;padding-top:92px}
+ .headline{font-size:clamp(52px,15.5vw,88px);letter-spacing:-.075em;line-height:.92}
+ .word-line{min-height:1em;gap:.045em}.icon-wrap{width:.92em;height:.92em}
+ .hero-row{margin-top:55px;gap:18px;display:block}
+ .stores{gap:9px;flex-wrap:wrap}.store{min-width:0;flex:1;height:54px;padding:0 13px;font-size:14px}
+ .caption{font-size:15px;margin-top:20px;max-width:390px}
+ .stats{height:auto;min-height:0;padding:53px 6% 34px;grid-template-columns:1fr 1fr;gap:30px 20px}
+ .stats-title{font-size:26px;grid-column:1/-1}
+ .stat strong{font-size:39px}.stat span{font-size:14px}
+ .sprout{width:70px;height:76px;grid-column:2;justify-self:end;align-self:end}
+ .scroll-hint{right:8%;top:-40px;font-size:13px}
+ .notch{height:48px}
+}
+@media(max-width:390px){.headline{font-size:15vw}.store{font-size:13px;padding:0 8px}.stats{gap:24px 14px}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .panel{display:none}.panel[data-index="1"]{display:block;opacity:1}
+ .word.enter,.word.leave{animation:none!important;opacity:1;filter:none;transform:none}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-label="Vela introduction">
+ <div class="panels" aria-hidden="true">
+  <div class="panel active" data-index="0" style="--a:var(--lemon-a);--b:var(--lemon-b);--glow:var(--lemon-glow)"></div>
+  <div class="panel" data-index="1" style="--a:var(--peach-a);--b:var(--peach-b);--glow:var(--peach-glow)"></div>
+  <div class="panel" data-index="2" style="--a:var(--sage-a);--b:var(--sage-b);--glow:var(--sage-glow)"></div>
+  <div class="panel" data-index="3" style="--a:var(--rose-a);--b:var(--rose-b);--glow:var(--rose-glow)"></div>
+ </div>
+ <div class="grain" aria-hidden="true"></div>
+ <nav class="nav">
+  <a class="brand" href="#" aria-label="Vela home"><span class="brand-dot"></span>vela</a>
+  <div class="nav-right">
+   <a class="nav-link" href="#products">Products <span class="chev">⌄</span></a>
+   <a class="nav-link" href="#company">Company <span class="chev">⌄</span></a>
+   <a class="nav-link" href="#docs">Docs <span class="chev">⌄</span></a>
+   <button class="join" type="button" onclick="document.querySelector('#join').scrollIntoView({behavior:'smooth'})">Join Vela</button>
+  </div>
+ </nav>
+ <div class="hero-content" id="products">
+  <h1 class="headline">
+   <span class="word-line">
+    <span class="icon-wrap" id="iconWrap" style="--tint:var(--lemon-tint)">
+     <img id="heroIcon" alt="" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/83de7c35-dd91-4e56-bfb8-0ffafc83d0e0.webp">
+    </span>
+    <span class="word-slot"><span class="word" id="word">Message</span></span>
+   </span>
+   <span class="static-line">in your terms</span>
+  </h1>
+  <div class="hero-row">
+   <div class="stores">
+    <button class="store" id="appStore" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.7c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.3.7-2.9.7s-1.5-.7-2.5-.7a3.9 3.9 0 0 0-3.3 2c-1.4 2.4-.4 6 1 8 .7 1 1.4 2.1 2.4 2.1 1 0 1.3-.7 2.5-.7s1.5.7 2.5.7 1.7-1 2.3-2a9 9 0 0 0 1-2.1 3.5 3.5 0 0 1-1.8-3.3Z"/><path d="M14.8 5.9a3.5 3.5 0 0 0 .8-2.5 3.6 3.6 0 0 0-2.3 1.2 3.3 3.3 0 0 0-.8 2.4 3 3 0 0 0 2.3-1.1Z"/></svg>App Store</button>
+    <button class="store" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 9-14 9V3Z"/><path d="m5 3 9 9-9 9"/></svg>Google Play</button>
+   </div>
+   <p class="caption">Vela is a secure messaging app, crypto wallet, and<br class="desktop-break"> Web3 browser built with state of the art technology.</p>
+  </div>
+ </div>
+</section>
+<section class="stats" id="company">
+ <svg class="notch" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 H1062 C1092 62 1098 54 1116 34 C1138 9 1146 1 1178 1 H1440 V62 Z" fill="#fbf6ef"/></svg>
+ <a class="scroll-hint" href="#join">↓ Scroll to learn more</a>
+ <div class="stats-title">Nothing great is<br>made alone</div>
+ <div class="stat"><strong>11.5M+</strong><span>Active accounts</span></div>
+ <div class="stat"><strong>$0.0002</strong><span>Average cost per transaction</span></div>
+ <div class="stat"><strong>80+</strong><span>Dapps integrations</span></div>
+ <svg class="sprout" viewBox="0 0 84 91" aria-hidden="true"><path d="M42 82V35M42 49C28 49 18 41 17 28c14-1 24 7 25 21ZM42 38c1-14 11-23 25-22 0 14-10 23-25 22ZM24 83h37"/></svg>
+</section>
+<section id="join" style="min-height:120px;background:#fbf6ef;text-align:center;padding:20px 16px 50px;color:rgba(13,13,12,.5);font-size:14px">Vela — privacy, on your terms.</section>
+</main>
+<script>
+(() => {
+ const items = [
+  {word:"Message",url:"https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/83de7c35-dd91-4e56-bfb8-0ffafc83d0e0.webp",tint:"var(--lemon-tint)"},
+  {word:"Browse",url:"https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4d952211-0474-48cc-af48-58f68b3b7525.webp",tint:"var(--peach-tint)"},
+  {word:"Transact",url:"https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e2e91fca-5b3f-4e0e-a437-8a581592e407.webp",tint:"var(--sage-tint)"},
+  {word:"Build web",url:"https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/6b32bb47-4ad6-4938-a637-c997b373c68b.webp",tint:"var(--rose-tint)"}
+ ];
+ const wordEl=document.getElementById("word"), icon=document.getElementById("heroIcon"), wrap=document.getElementById("iconWrap");
+ const panels=[...document.querySelectorAll(".panel")], app=document.getElementById("appStore");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let current= reduced?1:0, start=performance.now(), pausedAt=null, accumulated=0;
+ function show(index,animate=true){
+  current=index; const item=items[index];
+  wordEl.className="word"+(animate?" enter":""); wordEl.textContent=item.word;
+  icon.src=item.url; wrap.style.setProperty("--tint",item.tint);
+  wrap.style.setProperty("--icon",`url("${item.url}")`);
+  wrap.classList.remove("pop"); if(animate){void wrap.offsetWidth;wrap.classList.add("pop")}
+  panels.forEach((p,i)=>p.classList.toggle("active",i===index));
+  app.classList.toggle("flash",index===3);
+ }
+ show(current,false);
+ if(!reduced){
+  const slot=1750;
+  function tick(now){
+   if(document.hidden){if(pausedAt===null)pausedAt=now;requestAnimationFrame(tick);return}
+   if(pausedAt!==null){accumulated+=now-pausedAt;pausedAt=null}
+   const elapsed=now-start-accumulated, index=Math.floor(elapsed/slot)%items.length;
+   if(index!==current){
+    wordEl.classList.remove("enter");wordEl.classList.add("leave");
+    setTimeout(()=>show(index,true),90);
+   }
+   requestAnimationFrame(tick);
+  }
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pausedAt=performance.now()});
+  requestAnimationFrame(tick);
+ }
+})();
+</script>
+</body>
+</html>
